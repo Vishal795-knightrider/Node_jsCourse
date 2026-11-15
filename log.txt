@@ -14,3 +14,8 @@
 1794677858034: /favicon.ico New req receive
 1794677866238: /dashboard New req receive
 1794677866284: /favicon.ico New req receive
+1794681847503: /about&name=vishal New Req Received
+1794681851106: /about&name=vishal&age=20 New Req Received
+1794681889823: /search/&name=vishal&age=20 New Req Received
+1794681916326: /search&search_qurey=vishal New Req Received
+1794681960577: /search?search_query=vishal New Req Received
