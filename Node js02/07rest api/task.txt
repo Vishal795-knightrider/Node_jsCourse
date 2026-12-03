@@ -1,0 +1,14 @@
+REST API-JSON
+
+Get /users- List all users
+
+Get /users/1 - Get user with ID 1
+Get /users/2 - Get user with ID 2
+
+Dynamic Path parameters
+Get /api/users/:id
+:id-> Variable
+
+POST /users - Cretae new user
+PATCH /users/1 - edit user with id 1
+DELETE /users/1 - delete user with id 1
