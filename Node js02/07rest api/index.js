@@ -1,11 +1,13 @@
 const express=require("express")
 const users=require("./MOCK_DATA.json")
 const fs=require("fs")
+const mongoose=require("mongoose")
 
 
 const app=express()
 app.use(express.json())
 const PORT=3000;
+
 
 // middleware
 app.use((req,res,next)=>{
@@ -24,6 +26,9 @@ app.get('/users',(req,res)=>{
 app.get('/users/:id',(req,res)=>{
   const id=Number(req.params.id)
   const user=users.find(user=>user.id===id)
+  if(!user) return res.status(400).json({
+    message:"user not found"
+  })
   return res.send(user)
 })
 
@@ -36,8 +41,8 @@ app.post('/users',(req,res)=>{
     gender:req.body.gender,
     job_title:req.body.job_title
   } 
-  users.push(newUser)
-  return res.status(200).json({
+  
+  return res.status(201).json({
     message:"successfully inserted",
     newUser
   })
