@@ -1,1 +1,4 @@
-1794762914436: GET / New Req Received
+
+1796366374944:::1 GET: /users
+1796366544561:::1 GET: /users
+1796366940063:::1 GET: /users
