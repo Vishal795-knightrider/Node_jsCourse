@@ -1,0 +1,4 @@
+routes
+POST/URL generate a new short url and returns the shortened url in the format example.com/random-id/.
+GET/:id- RIderects the user to the original URL
+GET/URL/analytics/:id-Returns the clicks for the provided shortd id
