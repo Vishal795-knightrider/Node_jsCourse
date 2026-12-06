@@ -3,7 +3,7 @@ const { nanoid }=require("nanoid")
 
 async function GenerateNewShortUrl(req,res){
   const { url }=req.body
-  if(!url)  return res.status(400).json({messgae:"url is required"})
+  if(!url) return res.status(400).json({messgae:"url is required"})
   const shortId=nanoid(8)
   await Url.create({
     shortId:shortId,
@@ -11,7 +11,8 @@ async function GenerateNewShortUrl(req,res){
     visitHistory:[]
   })
 
-  return res.json({id:shortId})
+  return res.render("home",{id:shortId})
+  // return res.json({id:shortId})
 }
 
 async function RedirectToOriginalUrl(req,res){
