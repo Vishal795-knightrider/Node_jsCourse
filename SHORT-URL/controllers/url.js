@@ -8,7 +8,8 @@ async function GenerateNewShortUrl(req,res){
   await Url.create({
     shortId:shortId,
     redirectUrl:url,
-    visitHistory:[]
+    visitHistory:[],
+    createdBy:req.user._id  //hmne middleware restrirctologgedin me req me user ko dala tha
   })
 
   return res.render("home",{id:shortId})
