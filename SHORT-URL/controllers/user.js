@@ -8,7 +8,7 @@ async function userSignup(req,res){
   await User.create({
     name,
     email,
-    password
+    password 
   })
   return res.render("/")
 }
@@ -17,9 +17,10 @@ async function userLogin(req,res){
   const {email,password}=req.body
   const user=await User.findOne({email,password})
   if(!user) return res.render("login",{error:"Invalid Usernam or"})
-  const sessionId=uuidv4()
-  setUser(sessionId,user)
-  res.cookie("uid",sessionId)  //cookie ka naam uid
+  // const sessionId=uuidv4()
+  // setUser(sessionId,user)
+  const token=setUser(user)
+  res.cookie("uid",token)  //cookie ka naam uid
   return res.redirect("/")
 }
 
