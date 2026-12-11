@@ -23,7 +23,7 @@ async function restrictToLoggedinUserOnly(req,res,next){
   if(!userUid || !userUid.startsWith("Bearer ")){
     return res.redirect("/login")
   }
-  const token=userUid.split("Bearer")[1]
+  const token=userUid.slice(7).trim()
   const user=getUser(token)
   if(!user) return res.redirect("/login")    
   req.user=user
@@ -36,7 +36,7 @@ async function checkAuth(req,res,next){
     req.user = null
     return next()
   }
-  const token=userUid.split("Bearer")[1]
+  const token=userUid.slice(7).trim()
   const user=getUser(token)
   req.user=user
   next()

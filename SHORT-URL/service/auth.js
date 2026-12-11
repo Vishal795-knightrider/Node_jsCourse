@@ -22,7 +22,11 @@ function setUser(user){
 
 function getUser(token){
   if(!token) return null
-  return jwt.verify(token,secret)
+  try{
+    return jwt.verify(token,secret)
+  }catch(err){
+    return null
+  }
 }
  
 module.exports={setUser,getUser}
