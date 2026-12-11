@@ -13,15 +13,26 @@ async function userSignup(req,res){
   return res.render("/")
 }
 
+// async function userLogin(req,res){
+//   const {email,password}=req.body
+//   const user=await User.findOne({email,password})
+//   if(!user) return res.render("login",{error:"Invalid Usernam or"})
+//   // const sessionId=uuidv4()
+//   // setUser(sessionId,user)
+//   const token=setUser(user)
+//   res.cookie("uid",token)  //cookie ka naam uid
+//   return res.redirect("/")
+// }
+
+
+//if uisng Bearer-token authentication:
 async function userLogin(req,res){
   const {email,password}=req.body
   const user=await User.findOne({email,password})
   if(!user) return res.render("login",{error:"Invalid Usernam or"})
-  // const sessionId=uuidv4()
-  // setUser(sessionId,user)
   const token=setUser(user)
-  res.cookie("uid",token)  //cookie ka naam uid
-  return res.redirect("/")
+  return res.json({token})
 }
+
 
 module.exports={userSignup,userLogin}
